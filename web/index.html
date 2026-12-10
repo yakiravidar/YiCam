@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1419">
+<title>YiCam</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="dot" id="dot" title="מצב חיבור"></span>
+    <h1 id="camName">YiCam</h1>
+  </div>
+  <div class="badges">
+    <span class="badge" id="recBadge">●  הקלטה</span>
+    <span class="badge motion" id="motionBadge" hidden>תנועה</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="live" class="active">חי</button>
+  <button data-tab="history">היסטוריה</button>
+  <button data-tab="sd">כרטיס SD</button>
+  <button data-tab="canon">📸 Canon</button>
+  <button data-tab="settings">הגדרות</button>
+</nav>
+
+<main>
+  <!-- LIVE -->
+  <section id="tab-live" class="tab active">
+    <div class="stage" id="liveStage">
+      <img id="live" alt="">
+      <div class="stage-msg" id="liveMsg">מתחבר למצלמה…</div>
+      <div class="test-tag" id="testTag" hidden>מצב בדיקה – מצלמה מדומה</div>
+    </div>
+    <div class="actions">
+      <a class="btn" id="snapBtn" href="/api/snapshot.jpg" download>📷 צילום מסך</a>
+      <button class="btn" id="recBtn">⏺ הקלט דקה</button>
+      <button class="btn" id="privacyBtn">🙈 מצב פרטיות</button>
+      <button class="btn" id="fullBtn">⛶ מסך מלא</button>
+    </div>
+    <div class="section-head"><h2>אירועים אחרונים</h2><button class="link" data-goto="history">הכול ←</button></div>
+    <div class="cards" id="recent"></div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="tab-history" class="tab">
+    <div class="toolbar">
+      <button class="btn icon" id="dayNext" title="יום הבא">›</button>
+      <input type="date" id="day">
+      <button class="btn icon" id="dayPrev" title="יום קודם">‹</button>
+      <select id="zoom" title="זום בציר הזמן">
+        <option value="24">24 שעות</option>
+        <option value="6">6 שעות</option>
+        <option value="2">שעתיים</option>
+        <option value="0.5">30 דקות</option>
+      </select>
+      <select id="filter">
+        <option value="all">כל האירועים</option>
+        <option value="motion">תנועה</option>
+        <option value="manual">הקלטה ידנית</option>
+      </select>
+    </div>
+    <div class="stage video">
+      <video id="vid" controls playsinline muted></video>
+      <div class="stage-msg" id="vidMsg">בחרו אירוע או לחצו על ציר הזמן</div>
+    </div>
+    <div class="vidbar">
+      <span id="vidTime">--:--:--</span>
+      <span class="spacer"></span>
+      <button class="btn small" id="back30">‹ 30 שנ׳</button>
+      <button class="btn small" id="fwd30">30 שנ׳ ›</button>
+      <select id="rate" class="small">
+        <option value="1">x1</option><option value="2">x2</option><option value="4">x4</option><option value="8">x8</option>
+      </select>
+      <button class="btn small" id="clipBtn">⬇ הורד קטע</button>
+    </div>
+    <div class="timeline-wrap" id="tlWrap" dir="ltr">
+      <div class="timeline" id="timeline"></div>
+    </div>
+    <div class="legend"><span class="lg rec"></span>מוקלט <span class="lg mot"></span>תנועה <span class="lg man"></span>ידני</div>
+    <div class="section-head"><h2 id="evTitle">אירועים</h2></div>
+    <div class="cards" id="events"></div>
+  </section>
+
+  <!-- CAMERA SD -->
+  <section id="tab-sd" class="tab">
+    <p class="hint">הקליפים שהמצלמה שומרת בעצמה על כרטיס ה-SD (עובד גם כשהמחשב כבוי).</p>
+    <div class="sd">
+      <div class="sd-dirs" id="sdDirs"></div>
+      <div class="sd-files">
+        <div class="stage video small"><video id="sdVid" controls playsinline></video></div>
+        <div id="sdFiles" class="filelist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CANON -->
+  <section id="tab-canon" class="tab">
+    <div class="stage" id="canonStage">
+      <img id="canonLive" alt="">
+      <div class="canon-thirds" id="canonThirds" hidden></div>
+      <div class="canon-note" id="canonNote" hidden></div>
+      <div class="canon-hud" id="canonHud" hidden></div>
+      <div class="canon-zoom" id="canonZoomCol" hidden>
+        <button class="cbtn" id="canonZIn" title="להחזיק לזום פנימה (או ↑)">T＋</button>
+        <input type="range" id="canonZoom" min="0" max="201" value="0" orient="vertical" title="גררו – העדשה תנוע לשם">
+        <button class="cbtn" id="canonZOut" title="להחזיק לזום החוצה (או ↓)">W－</button>
+      </div>
+      <div class="stage-msg" id="canonMsg">לחצו "התחבר ל-Canon"</div>
+    </div>
+    <div class="canon-bar">
+      <button class="btn primary" id="canonStart">🔌 התחבר ל-Canon</button>
+      <button class="cbtn" id="canonStop" hidden title="ניתוק">✕</button>
+      <span class="canon-live" id="canonControls" hidden>
+        <select class="cbtn" id="canonTimer" title="טיימר"></select>
+        <select class="cbtn" id="canonFlash" title="פלאש"></select>
+        <select class="cbtn" id="canonSpeed" title="מהירות זום">
+          <option value="0" selected>🎬 גלישה</option><option value="60">🎬 צעדים מהירים</option>
+          <option value="130">🎬 צעדים</option><option value="260">🎬 צעדים איטיים</option>
+        </select>
+        <button class="shutter" id="canonShoot" title="צילום (רווח)">◉</button>
+        <select class="cbtn" id="canonInterval" title="סדרת צילומים">
+          <option value="0">⏲ סדרה: כבוי</option><option value="5">⏲ כל 5 שנ׳</option><option value="10">⏲ כל 10 שנ׳</option>
+          <option value="30">⏲ כל 30 שנ׳</option><option value="60">⏲ כל דקה</option>
+        </select>
+        <label class="cbtn"><input type="checkbox" id="canonGridOn"> ⌗ רשת</label>
+        <label class="cbtn"><input type="checkbox" id="canonSave" checked> 💾 למחשב</label>
+      </span>
+    </div>
+    <div class="canon-keys" id="canonKeys" hidden>מקלדת: ↑ ↓ להחזיק = יעד זום, לשחרר = גלישה · רווח = צילום · בגלריה: ← → דפדוף, Esc סגירה</div>
+
+    <div class="section-head" id="canonGalHead" hidden>
+      <h2>תמונות וסרטונים במצלמה</h2>
+      <div>
+        <select class="small" id="canonFolder"></select>
+        <button class="btn small" id="canonReload">↻</button>
+        <button class="btn small" id="canonDlAll">⬇ כל התיקייה</button>
+      </div>
+    </div>
+    <div class="canon-info" id="canonDlState"></div>
+    <div class="cards" id="canonGallery"></div>
+    <button class="btn" id="canonMore" hidden>הצג עוד</button>
+  </section>
+  <div class="canon-view" id="canonView" hidden>
+    <img id="canonViewImg" alt="">
+    <video id="canonViewVid" controls></video>
+    <button class="vicon" id="canonViewClose" title="סגירה (Esc)">✕</button>
+    <button class="vicon" id="canonViewDl" title="הורדה למחשב">⬇</button>
+    <button class="vicon side" id="canonViewPrev" title="הקודמת (←)">‹</button>
+    <button class="vicon side" id="canonViewNext" title="הבאה (→)">›</button>
+    <div class="vcap" id="canonViewCap"></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="tab">
+    <form id="settingsForm" autocomplete="off">
+      <fieldset>
+        <legend>מצלמה (yi-hack)</legend>
+        <div id="camSettings" class="rows"><p class="hint">טוען…</p></div>
+        <div class="row"><span>שעון המצלמה (אזור זמן) <small>– שינוי מפעיל את המצלמה מחדש</small></span><select id="tzSelect"></select></div>
+        <div class="actions">
+          <button type="button" class="btn" id="rebootBtn">🔄 הפעלה מחדש למצלמה</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>זיהוי תנועה</legend>
+        <label class="row"><span>זיהוי תנועה פעיל</span><input type="checkbox" name="motion.enabled"></label>
+        <label class="row"><span>רגישות <b id="sensVal"></b></span><input type="range" min="1" max="100" name="motion.sensitivity"></label>
+        <label class="row"><span>שטח מינימלי לתנועה (%) <b id="areaVal"></b></span><input type="range" min="0.1" max="10" step="0.1" name="motion.min_area"></label>
+        <label class="row"><span>סיום אירוע אחרי (שניות ללא תנועה)</span><input type="number" min="2" max="120" name="motion.cooldown"></label>
+        <div class="meter"><span>רמת תנועה עכשיו</span><div class="bar"><i id="levelBar"></i><em id="areaMark"></em></div><b id="levelVal">0%</b></div>
+        <p class="hint">אזורים להתעלמות: לחצו או גררו על הריבועים כדי לסמן אזורים שבהם תנועה לא תיחשב (עצים, טלוויזיה, כביש).</p>
+        <div class="zones" id="zones"><img id="zoneImg" alt=""><canvas id="zoneCanvas"></canvas></div>
+        <div class="actions"><button type="button" class="btn small" id="zonesClear">נקה אזורים</button></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>הקלטה ואחסון</legend>
+        <label class="row"><span>מצב הקלטה</span>
+          <select name="record_mode">
+            <option value="motion">רק כשיש תנועה (עם 10 שנ׳ לפני ואחרי)</option>
+            <option value="continuous">רציפה 24/7</option>
+            <option value="off">כבוי</option>
+          </select></label>
+        <label class="row"><span>לשמור הקלטות (ימים)</span><input type="number" min="1" max="365" name="retention_days"></label>
+        <label class="row"><span>נפח מקסימלי (GB)</span><input type="number" min="1" max="10000" name="max_storage_gb"></label>
+        <label class="row"><span>תיקיית אחסון <small>(דורש הפעלה מחדש)</small></span><input type="text" name="storage_dir" dir="ltr"></label>
+        <p class="hint" id="storageInfo"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>התראות</legend>
+        <div class="row"><span>התראות במחשב הזה (כשהחלון פתוח)</span><button type="button" class="btn small" id="notifBtn">הפעל</button></div>
+        <label class="row"><span>ntfy topic להתראות בטלפון <small>(אופציונלי)</small></span><input type="text" name="notify.ntfy_topic" dir="ltr" placeholder="yicam-xxxx"></label>
+        <p class="hint">להתראות לנייד גם כשהאפליקציה סגורה: התקינו את האפליקציה החינמית <b>ntfy</b> מ-Google Play, הירשמו לנושא עם שם ייחודי וארוך, והקלידו אותו כאן. התמונה נשלחת דרך שרת ntfy.sh.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>חיבור</legend>
+        <label class="row"><span>שם המצלמה</span><input type="text" name="camera.name"></label>
+        <label class="row"><span>כתובת IP של המצלמה</span><input type="text" name="camera.host" dir="ltr"></label>
+        <label class="row"><span>משתמש (אם הוגדר ב-yi-hack)</span><input type="text" name="camera.user" dir="ltr"></label>
+        <label class="row"><span>סיסמה</span><input type="password" name="camera.password" dir="ltr"></label>
+        <label class="row"><span>זרם לתצוגה חיה</span>
+          <select name="camera.live_stream"><option value="high">גבוה (1080p)</option><option value="low">נמוך (חוסך מעבד)</option></select></label>
+        <label class="row"><span>מצב בדיקה (מצלמה מדומה)</span><input type="checkbox" name="test_source"></label>
+        <label class="row"><span>סיסמה לאפליקציה <small>(ריק = בלי)</small></span><input type="password" name="ui_password" dir="ltr"></label>
+      </fieldset>
+
+      <div class="savebar"><span id="saveMsg"></span><button type="submit" class="btn primary">שמור הגדרות</button></div>
+
+      <fieldset>
+        <legend>מידע מהמצלמה</legend>
+        <div id="camInfo" class="kv"><p class="hint">טוען…</p></div>
+      </fieldset>
+    </form>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

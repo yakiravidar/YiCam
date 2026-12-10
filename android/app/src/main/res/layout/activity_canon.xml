@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:layoutDirection="ltr">
+
+    <ImageView
+        android:id="@+id/live"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"
+        android:contentDescription="Canon live view" />
+
+    <com.yicam.app.GridOverlay
+        android:id="@+id/grid"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/cStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="#c0000000"
+        android:gravity="center"
+        android:padding="20dp"
+        android:textColor="#ffffff"
+        android:textSize="19sp" />
+
+    <!-- top: status line + small notifications -->
+    <TextView
+        android:id="@+id/cInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|left"
+        android:layout_margin="10dp"
+        android:background="@drawable/chip_bg"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:textColor="#ffffff"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/cNote"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/chip_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:textColor="#ffffff"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+    <!-- right: zoom rocker (hold T / W), position bar, quick positions -->
+    <LinearLayout
+        android:id="@+id/zoomBox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="right|center_vertical"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/chip_bg"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="6dp"
+        android:visibility="gone">
+
+        <Button android:id="@+id/zIn" style="@style/Chip" android:text="T ＋" android:focusable="false" />
+
+        <com.yicam.app.ZoomBar
+            android:id="@+id/zoom"
+            android:layout_width="34dp"
+            android:layout_height="170dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp" />
+
+        <Button android:id="@+id/zOut" style="@style/Chip" android:text="W －" android:focusable="false" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="▲▼"
+            android:textColor="#9aa7b4"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- bottom: controls (left/right on the remote), shutter in the middle -->
+    <HorizontalScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="8dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/cPanel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/chip_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="5dp">
+
+            <Button android:id="@+id/cBack" style="@style/Chip" android:text="✕" />
+            <Button android:id="@+id/cGal" style="@style/Chip" android:text="🖼 גלריה" android:visibility="gone" />
+            <Button android:id="@+id/cTimer" style="@style/Chip" android:text="⏱ כבוי" android:visibility="gone" />
+            <Button android:id="@+id/cFlash" style="@style/Chip" android:text="⚡ אוטו" android:visibility="gone" />
+            <Button android:id="@+id/cShoot" style="@style/Shutter" android:text="◉" android:visibility="gone" />
+            <Button android:id="@+id/cInterval" style="@style/Chip" android:text="⏲ סדרה: כבוי" android:visibility="gone" />
+            <Button android:id="@+id/cCine" style="@style/Chip" android:text="🎬 בינוני" android:visibility="gone" />
+            <Button android:id="@+id/cGrid" style="@style/Chip" android:text="⌗ רשת" android:visibility="gone" />
+            <Button android:id="@+id/cSave" style="@style/Chip" android:text="💾 כן" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- camera gallery -->
+    <LinearLayout
+        android:id="@+id/gal"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#f0101418"
+        android:layoutDirection="rtl"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="6dp">
+
+            <Button android:id="@+id/gClose" style="@style/Chip" android:text="✕" />
+            <Button android:id="@+id/gNewer" style="@style/Chip" android:text="‹ חדשה" />
+            <TextView
+                android:id="@+id/gFolder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:textColor="#ffffff"
+                android:textSize="14sp" />
+            <Button android:id="@+id/gOlder" style="@style/Chip" android:text="ישנה ›" />
+            <Button android:id="@+id/gAll" style="@style/Chip" android:text="⬇ הכול" />
+            <TextView
+                android:id="@+id/gState"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:paddingStart="8dp"
+                android:textColor="#9aa7b4"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <GridView
+            android:id="@+id/gGrid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:columnWidth="160dp"
+            android:drawSelectorOnTop="false"
+            android:horizontalSpacing="6dp"
+            android:listSelector="@drawable/btn"
+            android:numColumns="auto_fit"
+            android:padding="6dp"
+            android:stretchMode="columnWidth"
+            android:verticalSpacing="6dp" />
+    </LinearLayout>
+
+    <!-- full-screen photo / video viewer: swipe or ◀ ▶ to browse -->
+    <FrameLayout
+        android:id="@+id/viewer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/vImg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:contentDescription="photo" />
+
+        <VideoView
+            android:id="@+id/vVid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/vPrev"
+            style="@style/Icon"
+            android:layout_gravity="left|center_vertical"
+            android:layout_marginStart="10dp"
+            android:text="‹"
+            android:textSize="30sp" />
+
+        <TextView
+            android:id="@+id/vNext"
+            style="@style/Icon"
+            android:layout_gravity="right|center_vertical"
+            android:layout_marginEnd="10dp"
+            android:text="›"
+            android:textSize="30sp" />
+
+        <TextView
+            android:id="@+id/vClose"
+            style="@style/Icon"
+            android:layout_gravity="top|right"
+            android:layout_margin="10dp"
+            android:text="✕" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|left"
+            android:layout_margin="10dp"
+            android:orientation="horizontal">
+
+            <TextView android:id="@+id/vDl" style="@style/Icon" android:text="⬇" />
+            <TextView android:id="@+id/vPlay" style="@style/Icon" android:layout_marginStart="8dp" android:text="▶"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/vMsg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/chip_bg"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:textColor="#e6ffffff"
+            android:textSize="12sp" />
+    </FrameLayout>
+</FrameLayout>

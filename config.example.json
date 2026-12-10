@@ -1,0 +1,19 @@
+{
+  "port": 8770,
+  "ui_password": "",
+  "camera": {
+    "name": "My Yi camera",
+    "host": "192.168.1.50",
+    "user": "admin",
+    "password": "",
+    "high_path": "/ch0_0.h264",
+    "low_path": "/ch0_1.h264",
+    "live_stream": "high"
+  },
+  "storage_dir": "C:/YiCamData",
+  "record_mode": "motion",
+  "retention_days": 30,
+  "max_storage_gb": 200,
+  "ffmpeg": "",
+  "canon_ip": ""
+}

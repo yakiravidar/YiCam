@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/player"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:focusable="false"
+        app:use_controller="false"
+        app:resize_mode="fit"
+        app:surface_type="surface_view"
+        app:shutter_background_color="#000000" />
+
+    <TextView
+        android:id="@+id/status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="#a0000000"
+        android:gravity="center"
+        android:padding="18dp"
+        android:textColor="#ffffff"
+        android:textSize="20sp" />
+
+    <LinearLayout
+        android:id="@+id/panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#c0000000"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="14dp"
+        android:visibility="gone">
+
+        <!-- scrolls sideways when the phone is held upright -->
+        <HorizontalScrollView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button android:id="@+id/bSound" style="@style/Btn" android:text="🔇 קול" />
+                <Button android:id="@+id/bSnap" style="@style/Btn" android:text="📷 צילום" />
+                <Button android:id="@+id/bRec" style="@style/Btn" android:text="🎞 הקלטות" />
+                <Button android:id="@+id/bCam" style="@style/Btn" android:text="⚙ הגדרות" />
+                <Button android:id="@+id/bCanon" style="@style/Btn" android:text="📸 Canon" />
+                <Button android:id="@+id/bRetry" style="@style/Btn" android:text="↻ רענון" />
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <!-- Cast to a TV (Chromecast / Google TV), like YouTube's button -->
+    <androidx.mediarouter.app.MediaRouteButton
+        android:id="@+id/castBtn"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="14dp"
+        android:background="@drawable/icon_btn"
+        android:visibility="gone" />
+</FrameLayout>
