@@ -130,7 +130,7 @@ On the first run, enter the camera's address, user and password. They are stored
 - [yi-hack-MStar](https://github.com/roleoroleo/yi-hack-MStar) by roleoroleo, which makes the Yi camera usable without the cloud.
 - [ffmpeg](https://ffmpeg.org), [OpenCV](https://opencv.org) and [AndroidX Media3](https://developer.android.com/media/media3).
 
-YiCam is an independent project. It is not affiliated with Yi, Kami or Canon.
+YiCam is an independent project. It is not affiliated with Yi, Kami or Canon. Licensed under the [MIT License](LICENSE).
 
 <br>
 
